@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Be My Valentine 💖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 30px;
+      border-radius: 20px;
+      max-width: 350px;
+      width: 90%;
+      backdrop-filter: blur(10px);
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    input {
+      padding: 10px;
+      width: 100%;
+      border-radius: 10px;
+      border: none;
+      margin-top: 10px;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 12px;
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      cursor: pointer;
+      background: #ff4d6d;
+      color: white;
+    }
+
+    button:hover {
+      background: #ff2e55;
+    }
+
+    .message {
+      margin-top: 20px;
+      font-size: 1.3rem;
+      display: none;
+    }
+
+    .heart {
+      font-size: 3rem;
+      animation: pulse 1s infinite;
+      margin-bottom: 10px;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="heart">❤️</div>
+    <h1>Who is this for?</h1>
+    <input id="nameInput" placeholder="Enter their name" />
+    <button onclick="showLove()">Show ❤️</button>
+
+    <div class="message" id="message"></div>
+  </div>
+
+  <script>
+    function showLove() {
+      const name = document.getElementById("nameInput").value.trim();
+      const message = document.getElementById("message");
+
+      if (!name) return;
+
+      message.innerHTML = `Happy Valentine’s Day, <strong>${name}</strong> 💖<br>You mean the world to me.`;
+      message.style.display = "block";
+    }
+  </script>
+
+</body>
+</html>
